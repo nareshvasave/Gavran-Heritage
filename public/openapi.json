@@ -1,0 +1,119 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Gavran Heritage Poultry Enterprise API",
+    "description": "API-First Production Specification for E-Commerce, WhatsApp Business Integration, Inventory, Payments, and AI Analytics.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Gavran Heritage Poultry Engineering Team",
+      "email": "narulink.pvtltd@gmail.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api",
+      "description": "Local Development Server"
+    },
+    {
+      "url": "https://gavranheritage.com/api",
+      "description": "Production Enterprise Server"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register a new Customer or Commercial Account",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "phone": { "type": "string" },
+                  "password": { "type": "string" },
+                  "name": { "type": "string" },
+                  "buyerType": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Account created successfully" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Authenticate user & issue JWT token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "JWT authentication token returned" }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "summary": "Get product catalog with Redis caching",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Filtered product list" }
+        }
+      }
+    },
+    "/orders/create": {
+      "post": {
+        "summary": "Create new order & initialize Razorpay / UPI payment payload",
+        "responses": {
+          "201": { "description": "Order created & payment payload generated" }
+        }
+      }
+    },
+    "/orders/verify-payment": {
+      "post": {
+        "summary": "Verify Razorpay HMAC signature and issue confirmation",
+        "responses": {
+          "200": { "description": "Payment verified" }
+        }
+      }
+    },
+    "/webhooks/whatsapp": {
+      "post": {
+        "summary": "Receive incoming WhatsApp Business API webhook events",
+        "responses": {
+          "200": { "description": "Event processed" }
+        }
+      }
+    },
+    "/admin/analytics": {
+      "get": {
+        "summary": "Retrieve real-time executive revenue & AI demand predictions",
+        "responses": {
+          "200": { "description": "Analytics and AI forecast report" }
+        }
+      }
+    }
+  }
+}
